@@ -17,7 +17,7 @@
 \begin{frame}{Memory Management}
 	\begin{itemize}
 		\item<+-> I'm not the first person to notice this;
-		\item<+-> Many languages that came after C had their own memory solutions;
+		\item<+-> Many languages that came after C had their own memory safety solutions;
 			\begin{itemize}
 				\item<+-> Garbage Collection;
 				\item<+-> All of Cyclone and associates;
@@ -80,7 +80,7 @@
 		%Lines
 		\draw[->, thick, shorten >= 8pt] ($(front) + (0, -42pt)$) -- (back) node[midway, right=2pt] {compilação};
 
-		\draw[hide on=-1, decorate, decoration={brace, amplitude=10pt}, thick]
+		\draw[hide on=-2, decorate, decoration={brace, amplitude=10pt}, thick]
 			($(boxfront.north east) + (2mm, 0)$) -- ($(boxfront.south east) + (2mm, 0)$) node[midway,right=10pt, align=left] 
 			{
 				It is projected not to reach \\ 
@@ -88,7 +88,7 @@
 				in a well typed program.
 			};
 
-		\draw[hide on = -2, decorate, decoration={brace, amplitude=10pt}, thick]
+		\draw[hide on = -1, decorate, decoration={brace, amplitude=10pt}, thick]
 			($(boxback.north east) + (2mm, 0)$) -- ($(boxback.south east) + (2mm, 0)$) node[midway,right=10pt, align=left] 
 			{
 				It is instrumented to identify \\ 
