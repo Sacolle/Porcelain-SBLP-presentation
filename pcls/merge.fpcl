@@ -1,0 +1,114 @@
+
+fn mergestep(list : @int'12, buff : @int'13, below : @int'14, above : @int'15, i: @int'16, pivot : int, high : int) -> int {
+	0
+	/*   
+	if (((*below) > pivot) | ((*above) > high)) {
+		0
+	}else {
+		if((*(list + (*below))) > (*(list + (*above)))){
+			*(buff + (*i)) := *(list + (*above));
+			*above := ((*above) + 1)
+		}else{
+			*(buff + (*i)) := *(list + (*below));
+			*below := ((*below) + 1)
+		};
+		*i := ((*i) + 1);
+		let ret : int = mergestep(list, buff, below, above, i, pivot, high);
+		0
+	}
+	*/
+}
+
+fn copy_over_i(from : @int'21, to : @int'22, i : @int'23, j : int, top : int) -> int{
+	if (j < top){
+		*(to + (*i)) := *(from + j);
+		*i := ((*i) + 1);
+		let ret : int = copy_over_i(from, to, i, j + 1, top);
+		0
+	}else { 0 }
+}
+
+fn copy(from : @int'31, to : @int'32, i : int, top : int) -> int{
+	if (i < top){
+		*(to + i) := *(from + i);
+		let r : int = copy(from, to, i + 1, top);
+		0
+	} else 0
+}
+
+fn merge(list : @int'41, buff : @int'42, low : int, pivot : int, high : int) -> int{
+	(var below : int := low);
+	(var i : int := low);
+	(var above : int := (pivot + 1));
+
+	//(let m : int = mergestep(list, buff, &below, &above, &i, pivot, high));
+
+    if(below > pivot){
+		let r1 : int = copy_over_i(list, buff, &i, above, high + 1);
+		0
+    }else{
+		let r2 : int = copy_over_i(list, buff, &i, below, pivot + 1);
+		0
+    };
+	let r3 : int = copy(buff, list, low, high + 1);
+	0
+}
+
+
+fn divBy2(val : int) -> int {
+	(var res : int := (val - 2));
+	if (res > 0) {
+		let ret : int = divBy2(res);
+		(1 + ret)
+	} else 0
+}
+
+fn mergesortimpl(a : @int'51, b : @int'52, low : int, high : int) -> int{
+    if(low < high){
+        (let pivot : int = divBy2(low + high));
+        (let m1 : int = mergesortimpl(a, b, low, pivot));
+        (let m2 : int = mergesortimpl(a, b, pivot + 1, high));
+        (let mer : int = merge(a, b, low, pivot, high));
+		0
+    } else 0
+}
+
+
+// 1 milhão de jeitos de corrigir a API
+fn mergesort(list : @int'61 , buff : *int,  size : int) -> int {
+	
+	if((alias buff) = (nullalias<int>)){
+		let new_buff : *int = new(size);
+		(buff :=: new_buff);
+		delete(new_buff, 0)
+	}else 0;
+
+	let m : int = mergesortimpl(list, alias buff, 0, size - 1);
+	delete(buff, size); 
+
+	0
+}
+
+fn () {
+	let olist1 : *int = new(5);
+	(var list1 : @int'71 := (alias olist1));
+	(*(list1 + 0) := 5);
+	(*(list1 + 1) := 9);
+	(*(list1 + 2) := 8);
+	(*(list1 + 3) := 2);
+	(*(list1 + 4) := 6);
+
+	let olist2 : *int = new(5);
+	(var list2 : @int'72 := (alias olist2));
+	(*(list2 + 0) := 5);
+	(*(list2 + 1) := 9);
+	(*(list2 + 2) := 8);
+	(*(list2 + 3) := 2);
+	(*(list2 + 4) := 6);
+
+	let buff : *int = new(5);
+	let m1 : int = mergesort(list1, buff, 5);
+	let m1 : int = mergesort(list2, buff, 5);
+	
+	0
+}

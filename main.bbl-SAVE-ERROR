@@ -1,0 +1,325 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{araujo2024}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=6f040755bf0b9882223fefa9eb339823}{%
+           family={Araújo},
+           familyi={A\bibinitperiod},
+           given={Sávio\bibnamedelima Santos},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod},
+           prefixun=0}}%
+        {{un=0,uniquepart=base,hash=73026c40694909ac83c3a095fa2f9b06}{%
+           family={Bezerra},
+           familyi={B\bibinitperiod},
+           given={Byron\bibnamedelimb Leite\bibnamedelima Dantas},
+           giveni={B\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7f012161052e1739f9c120c206f8565f}{%
+           family={Neto},
+           familyi={N\bibinitperiod},
+           given={Arthur\bibnamedelimb Flor\bibnamedelimb de\bibnamedelima Sousa},
+           giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod\bibinitdelim d\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c5cc1ca273eca60757ce8bc4cf5ff725}{%
+           family={Zanchettin},
+           familyi={Z\bibinitperiod},
+           given={Cleber},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9830e82e9efb13dea15346a4a5ad35f1}
+      \strng{fullhash}{6a331815313a7e39e78ad3be649f926a}
+      \strng{fullhashraw}{6a331815313a7e39e78ad3be649f926a}
+      \strng{bibnamehash}{9830e82e9efb13dea15346a4a5ad35f1}
+      \strng{authorbibnamehash}{9830e82e9efb13dea15346a4a5ad35f1}
+      \strng{authornamehash}{9830e82e9efb13dea15346a4a5ad35f1}
+      \strng{authorfullhash}{6a331815313a7e39e78ad3be649f926a}
+      \strng{authorfullhashraw}{6a331815313a7e39e78ad3be649f926a}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This work explores the use of Language Models (LMs) to correct residual errors in texts extracted by OCR and HTR (Handwritten Text Recognition) systems. We propose a general approach but utilize the images from Brazilian handwritten essays of the BRESSAY dataset as a use case. Two standard LMs (Bart and ByT5) and two LLMs (LLama 1 and LLama 2) were evaluated in this context. The results indicate that the smaller LMs outperformed the LLMs in terms of error rate reduction (CER and WER). Traditional correction methods, such as Symspell and Norvig, were influential in some cases but fell short of the results obtained by the LMs. ByT5 with byte-level tokenization improved CER and WER, proving performance for texts with high noise. As a result, smaller LMs, after fine-tuning, are more efficient and cheaper for post-OCR corrections. We identify and propose promising future studies involving correction at broader levels of context, such as paragraphs. Code is available at https://github.com/savi8sant8s/ptbr-post-ocr-sc-llm.}
+      \field{booktitle}{Latinx in {{AI}} @ {{NeurIPS}} 2024}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{title}{A Proposal for Post-{{OCR}} Spelling Correction Using {{Language Models}}}
+      \field{urlday}{23}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{file}
+      \verb /home/vini84200/Zotero/storage/ZFCS4LIW/Araújo et al. - 2024 - A proposal for post-OCR spelling correction using Language Models.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://openreview.net/forum?id=p5P9R9AKr5
+      \endverb
+      \verb{url}
+      \verb https://openreview.net/forum?id=p5P9R9AKr5
+      \endverb
+    \endentry
+    \entry{kanerva2025}{misc}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=9f9e6e0aea6e1780955e16e03d3fc5e0}{%
+           family={Kanerva},
+           familyi={K\bibinitperiod},
+           given={Jenna},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1dff76e979368741d6e180230288b14b}{%
+           family={Ledins},
+           familyi={L\bibinitperiod},
+           given={Cassandra},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=57a247e55257fa9acb1099d113241f88}{%
+           family={Käpyaho},
+           familyi={K\bibinitperiod},
+           given={Siiri},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bda064a576b98a7482739c9d90460d5d}{%
+           family={Ginter},
+           familyi={G\bibinitperiod},
+           given={Filip},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{b5e85c4b26082630f4072d9994f8b334}
+      \strng{fullhash}{52a4dde6125f09cd76760d5efc80a500}
+      \strng{fullhashraw}{52a4dde6125f09cd76760d5efc80a500}
+      \strng{bibnamehash}{b5e85c4b26082630f4072d9994f8b334}
+      \strng{authorbibnamehash}{b5e85c4b26082630f4072d9994f8b334}
+      \strng{authornamehash}{b5e85c4b26082630f4072d9994f8b334}
+      \strng{authorfullhash}{52a4dde6125f09cd76760d5efc80a500}
+      \strng{authorfullhashraw}{52a4dde6125f09cd76760d5efc80a500}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Optical Character Recognition (OCR) systems often introduce errors when transcribing historical documents, leaving room for post-correction to improve text quality. This study evaluates the use of open-weight LLMs for OCR error correction in historical English and Finnish datasets. We explore various strategies, including parameter optimization, quantization, segment length effects, and text continuation methods. Our results demonstrate that while modern LLMs show promise in reducing character error rates (CER) in English, a practically useful performance for Finnish was not reached. Our findings highlight the potential and limitations of LLMs in scaling OCR post-correction for large historical corpora.}
+      \field{eprintclass}{cs}
+      \field{eprinttype}{arXiv}
+      \field{month}{2}
+      \field{number}{arXiv:2502.01205}
+      \field{shorttitle}{{{OCR Error Post-Correction}} with {{LLMs}} in {{Historical Documents}}}
+      \field{title}{{{OCR Error Post-Correction}} with {{LLMs}} in {{Historical Documents}}: {{No Free Lunches}}}
+      \field{urlday}{17}
+      \field{urlmonth}{3}
+      \field{urlyear}{2025}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.48550/arXiv.2502.01205
+      \endverb
+      \verb{eprint}
+      \verb 2502.01205
+      \endverb
+      \verb{file}
+      \verb /home/vini84200/Zotero/storage/2BX2MBEB/Kanerva et al. - 2025 - OCR Error Post-Correction with LLMs in Historical Documents No Free Lunches.pdf;/home/vini84200/Zotero/storage/P67EJ5WL/2502.html
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/2502.01205
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/2502.01205
+      \endverb
+      \keyw{Computer Science - Computation and Language,english,Post-OCR correction,relevanciaMed,zeroshot}
+    \endentry
+    \entry{nguyen2022}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=1ba32218919aadd539539f8870bc9c1b}{%
+           family={Nguyen},
+           familyi={N\bibinitperiod},
+           given={Thi\bibnamedelimb Tuyet\bibnamedelima Hai},
+           giveni={T\bibinitperiod\bibinitdelim T\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3594d5be5bc84376af82ee5bad5230c6}{%
+           family={Jatowt},
+           familyi={J\bibinitperiod},
+           given={Adam},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=aad9d516f3f9b6fba66bf4b46c12bbb6}{%
+           family={Coustaty},
+           familyi={C\bibinitperiod},
+           given={Mickael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b90d13f2d8d60fbf9aca5a608866288b}{%
+           family={Doucet},
+           familyi={D\bibinitperiod},
+           given={Antoine},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8899eb7ca38e3062fa367c656e190542}
+      \strng{fullhash}{2e543045a5213b7f791e6d71668c0ae3}
+      \strng{fullhashraw}{2e543045a5213b7f791e6d71668c0ae3}
+      \strng{bibnamehash}{8899eb7ca38e3062fa367c656e190542}
+      \strng{authorbibnamehash}{8899eb7ca38e3062fa367c656e190542}
+      \strng{authornamehash}{8899eb7ca38e3062fa367c656e190542}
+      \strng{authorfullhash}{2e543045a5213b7f791e6d71668c0ae3}
+      \strng{authorfullhashraw}{2e543045a5213b7f791e6d71668c0ae3}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Optical character recognition (OCR) is one of the most popular techniques used for converting printed documents into machine-readable ones. While OCR engines can do well with modern text, their performance is unfortunately significantly reduced on historical materials. Additionally, many texts have already been processed by various out-of-date digitisation techniques. As a consequence, digitised texts are noisy and need to be post-corrected. This article clarifies the importance of enhancing quality of OCR results by studying their effects on information retrieval and natural language processing applications. We then define the post-OCR processing problem, illustrate its typical pipeline, and review the state-of-the-art post-OCR processing approaches. Evaluation metrics, accessible datasets, language resources, and useful toolkits are also reported. Furthermore, the work identifies the current trend and outlines some research directions of this field.}
+      \field{issn}{0360-0300, 1557-7341}
+      \field{journaltitle}{ACM Computing Surveys}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{number}{6}
+      \field{title}{Survey of {{Post-OCR Processing Approaches}}}
+      \field{urlday}{26}
+      \field{urlmonth}{5}
+      \field{urlyear}{2025}
+      \field{volume}{54}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \field{pages}{1\bibrangedash 37}
+      \range{pages}{37}
+      \verb{doi}
+      \verb 10.1145/3453476
+      \endverb
+      \verb{file}
+      \verb /home/vini84200/Zotero/storage/EVIZ57MA/Nguyen et al. - 2022 - Survey of Post-OCR Processing Approaches.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://dl.acm.org/doi/10.1145/3453476
+      \endverb
+      \verb{url}
+      \verb https://dl.acm.org/doi/10.1145/3453476
+      \endverb
+      \keyw{relevanciaMax}
+    \endentry
+    \entry{santos2023}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=648914538185d86b16c9ac5b9a593aba}{%
+           family={Santos},
+           familyi={S\bibinitperiod},
+           given={Moniele\bibnamedelima Kunrath},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8d07051874bd2c0b8b6b7fe481086a78}{%
+           family={Bazzo},
+           familyi={B\bibinitperiod},
+           given={Guilherme},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6bf9cb01cdf60502a769f9ff18ed73d1}{%
+           family={{de Oliveira}},
+           familyi={d\bibinitperiod},
+           given={Lucas\bibnamedelima Lima},
+           giveni={L\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e12ace22c192774e27066f25d443298c}{%
+           family={Moreira},
+           familyi={M\bibinitperiod},
+           given={Viviane\bibnamedelima Pereira},
+           giveni={V\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{4}{}{%
+        {{hash=5d316a33f40a36936641074d1d96989f}{%
+           family={Fink},
+           familyi={F\bibinitperiod},
+           given={Gernot\bibnamedelima A.},
+           giveni={G\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=7cda664f5db183f4b023e5b2c7c2ab98}{%
+           family={Jain},
+           familyi={J\bibinitperiod},
+           given={Rajiv},
+           giveni={R\bibinitperiod}}}%
+        {{hash=faaab17cc1e530be67764e7490574c4f}{%
+           family={Kise},
+           familyi={K\bibinitperiod},
+           given={Koichi},
+           giveni={K\bibinitperiod}}}%
+        {{hash=50ffdbea856f721f1d02eb157120456a}{%
+           family={Zanibbi},
+           familyi={Z\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer Nature Switzerland}%
+      }
+      \strng{namehash}{91912e73d41980854f10d546807022d2}
+      \strng{fullhash}{b1a8f24066cf90eb946dff181afc46aa}
+      \strng{fullhashraw}{b1a8f24066cf90eb946dff181afc46aa}
+      \strng{bibnamehash}{91912e73d41980854f10d546807022d2}
+      \strng{authorbibnamehash}{91912e73d41980854f10d546807022d2}
+      \strng{authornamehash}{91912e73d41980854f10d546807022d2}
+      \strng{authorfullhash}{b1a8f24066cf90eb946dff181afc46aa}
+      \strng{authorfullhashraw}{b1a8f24066cf90eb946dff181afc46aa}
+      \strng{editorbibnamehash}{baed600033ed7174f0da5ed94d9c27f2}
+      \strng{editornamehash}{baed600033ed7174f0da5ed94d9c27f2}
+      \strng{editorfullhash}{c931e5c558c44b8cfa09250e21b99145}
+      \strng{editorfullhashraw}{c931e5c558c44b8cfa09250e21b99145}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Optical Character Recognition (OCR) is a technology that enables machines to read and interpret printed or handwritten texts from scanned images or photographs. However, the accuracy of OCR systems can vary depending on several factors, such as the quality of the input image, the font used, and the language of the document. As a general tendency, OCR algorithms perform better in resource-rich languages as they have more annotated data to train the recognition process. In this work, we propose ESTER-Pt, an Evaluation Suite for TExt Recognition in Portuguese. Despite being one of the largest languages in terms of speakers, OCR in Portuguese remains largely unexplored. Our evaluation suite comprises four types of resources: synthetic text-based documents, synthetic image-based documents, real scanned documents, and a hybrid set with real image-based documents that were synthetically degraded. Additionally, we provide results of OCR engines and post-OCR correction tools on ESTER-Pt, which can serve as a baseline for future work.}
+      \field{booktitle}{Document {{Analysis}} and {{Recognition}} - {{ICDAR}} 2023}
+      \field{isbn}{978-3-031-41682-8}
+      \field{langid}{english}
+      \field{shorttitle}{{{ESTER-Pt}}}
+      \field{title}{{{ESTER-Pt}}: {{An Evaluation Suite}} for~{{TExt Recognition}} in~{{Portuguese}}}
+      \field{year}{2023}
+      \field{pages}{366\bibrangedash 383}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1007/978-3-031-41682-8_23
+      \endverb
+      \verb{file}
+      \verb /home/vini84200/Zotero/storage/T4A6SGIG/Santos et al. - 2023 - ESTER-Pt An Evaluation Suite for TExt Recognition in Portuguese.pdf
+      \endverb
+      \keyw{relevanciaMax}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

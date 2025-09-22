@@ -1,0 +1,105 @@
+let mergestep(list, buff, below, above, i, pivot, high){
+    if (((*below) > pivot) | ((*above) > high)) {
+		0
+	}else {
+		if((*(list + (*below))) > (*(list + (*above)))){
+			*(buff + (*i)) := *(list + (*above));
+			*above := *above + 1
+		}else{
+			*(buff + (*i)) := *(list + (*below));
+			*below := ((*below) + 1)
+		};
+		*i := ((*i) + 1);
+		mergestep(list, buff, below, above, i, pivot, high)
+	}
+}
+
+let copy_over_i(from, to, i, j, top){
+	if (j < top){
+		*(to + (*i)) := *(from + j);
+		*i := ((*i) + 1);
+		copy_over_i(from, to, i, j + 1, top)
+	}else { 0 }
+}
+
+let copy(from, to, i, top){
+	if (i < top){
+		*(to + i) := *(from + i);
+		copy(from, to, i + 1, top)
+	} else {0}
+}
+
+let merge(list, buff, low, pivot, high) {
+    let below[1];
+	below := low;
+    let i[1];
+	i := low;
+    let above[1]; 
+	above := (pivot + 1);
+
+	mergestep(list, buff, &below, &above, &i, pivot, high);
+
+    if(below > pivot){
+		copy_over_i(list, buff, &i, above, high + 1)
+    }else{
+		copy_over_i(list, buff, &i, below, pivot + 1)
+    };
+	copy(buff, list, low, high + 1)
+}
+
+
+let divBy2(val){
+	let res[1];
+	res := (val - 2);
+	if (res > 0) {
+		1 + divBy2(res)
+	} else { 
+		0
+	}
+}
+
+let mergesortimpl(a, b, low, high){
+    if(low < high){
+        let pivot[1];
+		pivot := divBy2(low + high);
+        mergesortimpl(a, b, low, pivot);
+        mergesortimpl(a, b, pivot + 1, high);
+        merge(a, b, low, pivot, high)
+    }else {0}
+}
+
+
+let mergesort(list, buff, size) {
+	if(buff = NULL){
+		buff := malloc(size)
+	}else { 0 };
+	mergesortimpl(list, buff, 0, size - 1);
+	free(buff, size)
+}
+
+let (){
+	let list1[1];
+	list1 := malloc(5);
+	*(list1 + 0) := 5;
+	*(list1 + 1) := 9;
+	*(list1 + 2) := 8;
+	*(list1 + 3) := 2;
+	*(list1 + 4) := 6;
+
+	let list2[1];
+	list2 := malloc(5);
+	*(list2 + 0) := 5;
+	*(list2 + 1) := 9;
+	*(list2 + 2) := 8;
+	*(list2 + 3) := 2;
+	*(list2 + 4) := 6;
+
+	let buff[1];
+	buff := malloc(5);
+
+	mergesort(list1, NULL, 5);
+
+	mergesort(list2, NULL, 5);
+	
+	0
+}

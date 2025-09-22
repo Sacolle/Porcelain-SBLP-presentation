@@ -1,0 +1,247 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Beamer Presentation - LaTeX Template
+% Version 2.0 (March 8, 2022)
+% Original Template: https://www.LaTeXTemplates.com
+% Author: Vel (vel@latextemplates.com)
+% License: CC BY-NC-SA 4.0
+
+% Este modelo de apresentação foi 
+% criado a partir do modelo de Giovanni Spadaro.
+% Disponível em: https://github.com/Giovo17/presentation-template-unict-lm-data
+%
+% Adaptado por Lucas Amaral Taylor para criar uma versão especial 
+% para os alunos de Matemática e Estatística da USP (IME-USP).
+% Disponível em: https://github.com/lucasamtaylor01/IME-template
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+% CLASSE DO DOCUMENTO E CONFIGURAÇÕES BÁSICAS
+%----------------------------------------------------------------------------------------
+\documentclass[
+    11pt,               % Tamanho padrão da fonte
+    % t,                % Alinhar verticalmente ao topo
+    % aspectratio=169,   % Definir proporção 16:9
+    compress,
+    brazil
+]{beamer}
+\usepackage[brazil]{babel}
+\graphicspath{{img/}}         % Define o diretório das imagens
+
+%----------------------------------------------------------------------------------------
+% PACOTES NECESSÁRIOS
+%----------------------------------------------------------------------------------------
+\usepackage{
+    booktabs,     % Melhora a aparência das linhas em tabelas
+    % palatino,     % Define Palatino como fonte principal
+    subcaption    % Suporte para subfiguras
+}
+%\input{config/code_langs}       % Importa configurações para highlight de código
+
+\usepackage[utf8]{inputenc}
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% NOTE: customizar a cor um pouco
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4
+}
+
+\lstset{style=mystyle, escapeinside={|.}{.}}
+
+
+\usepackage{arev}
+% Suggested from Mico
+\SetSymbolFont{largesymbols}{normal}{OMX}{iwona}{m}{n}
+\usepackage[default]{opensans}  % Define Open Sans como fonte secundária
+
+\usefonttheme[onlymath]{serif}
+
+
+
+\usepackage{microtype}
+% \usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\usepackage[portuguese]{todonotes}
+\setuptodonotes{inline}
+\usepackage{appendixnumberbeamer}
+
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{patterns, arrows.meta, automata, positioning, quotes, fit, calc, decorations.pathreplacing} 
+\pgfplotsset{compat=1.16}
+\usepackage{tabularx, makecell}
+\usepackage{pgfplotstable}
+
+%local packages
+\usepackage{bcprules}
+
+%----------------------------------------------------------------------------------------
+% CONFIGURAÇÃO DO TEMA
+%----------------------------------------------------------------------------------------
+% Tema Base
+\usetheme{Boadilla}                          % Define o tema principal
+\useinnertheme{circles}                      % Tema interno com círculos
+\useoutertheme[compress,subsection=false]{miniframes}                   % Tema externo com miniframes
+\setbeamertemplate{navigation symbols}{}     % Remove símbolos de navegação
+
+% Cores Personalizadas
+\definecolor{primaryColor}{RGB}{20,45,105}   % Cor primária - azul escuro
+\definecolor{secondaryColor}{RGB}{0,100,160} % Cor secundária - azul médio
+
+% Configurações de Cores
+\setbeamercolor{structure}{fg=primaryColor}
+\setbeamercolor{palette primary}{bg=primaryColor, fg=white}
+\setbeamercolor{palette secondary}{bg=secondaryColor, fg=white}
+\setbeamercolor{title}{bg=primaryColor, fg=white}
+
+% Cores do Cabeçalho e Rodapé
+\setbeamercolor{headline}{bg=secondaryColor, fg=white}
+\setbeamercolor{section in head/foot}{bg=primaryColor, fg=white}
+\setbeamercolor{subsection in head/foot}{bg=secondaryColor, fg=white}
+\setbeamercolor{author in head/foot}{bg=primaryColor, fg=white}
+\setbeamercolor{title in head/foot}{bg=secondaryColor, fg=white}
+\setbeamercolor{date in head/foot}{bg=primaryColor, fg=white}
+\setbeamercolor{page number in head/foot}{bg=primaryColor, fg=white}
+
+
+\newcommand{\OR}{\;|\;}
+\newcommand{\NLOR}{|\;}
+\newcommand{\St}[1]{\langle #1 \rangle}
+\newcommand{\typearg}[1]{\text{<}#1\text{>}}
+\newcommand{\KW}[1]{\texttt{#1}}
+\newcommand{\FN}[1]{\texttt{#1}}
+\newcommand{\CD}[1]{\texttt{#1}}
+\newcommand{\F}{\mathbb{F}}
+
+\AtBeginSection[]{
+    \begin{frame}{Section}
+        % \title{Plano}
+        \tableofcontents[currentsection, hideothersubsections]
+    \end{frame}
+}
+
+%\setbeameroption{hide notes} % Only slides
+% \setbeameroption{show notes} % Only notes
+% \setbeameroption{show notes on second screen=right} % Both
+
+
+%----------------------------------------------------------------------------------------
+% BIBLIOGRAFIA
+%----------------------------------------------------------------------------------------
+\usepackage[style=authoryear,backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+%----------------------------------------------------------------------------------------
+% INFORMAÇÕES DA APRESENTAÇÃO
+%----------------------------------------------------------------------------------------
+\title[The Porcelain Framework]{Porcelain: A Semantic Framework for Representing and Analyzing Memory Safety Techniques}          % [Versão curta]{Versão completa}
+\author[P. H. B. Colle]{Pedro Henrique Boniatti Colle}           % [Versão curta]{Nome completo}
+\institute[INF - UFRGS]{Instituto de Informática UFRGS} % [Versão curta]{Nome da instituição}
+\date[2025]{SETEMBRO 2025}
+
+%----------------------------------------------------------------------------------------
+% INÍCIO DO DOCUMENTO
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+\lstdefinelanguage{PCLback}{%
+  sensitive%
+, morecomment=[l]{//}%
+, morecomment=[s]{/*}{*/}%
+, moredelim=[s][{\itshape\color[rgb]{0,0,0.75}}]{\#[}{]}%
+, morestring=[b]{"}%
+, alsodigit={}%
+, alsoother={}%
+, alsoletter={!}%
+%
+%
+% [1] reserve keywords
+% [2] mem keywords
+% [3] pcodes
+, morekeywords={if, else, while, let, global}
+, morekeywords=[2]{malloc, free, panic}  % mem funcs
+, morekeywords=[3]{OutOfBoundsRead, OutOfBoundsWrite, NullPtrDereference,UserError, UseAfterFree, UninitializedAcess, FreeMemoryNotOnHeap, PartialFree,DoubleFree
+}
+}
+
+\lstdefinelanguage{PCLfront}{%
+  sensitive%
+, morecomment=[l]{//}%
+, morecomment=[s]{/*}{*/}%
+, moredelim=[s][{\itshape\color[rgb]{0,0,0.75}}]{\#[}{]}%
+, morestring=[b]{"}%
+, alsodigit={}%
+, alsoother={}%
+, alsoletter={!}%
+%
+%
+% [1] reserve keywords
+% [2] mem keywords
+, morekeywords={if, else, let, fn, var, alias, int, @int}
+, morekeywords=[2]{new, delete, stop, nullalias, nullptr}  % mem funcs
+}
+
+% \advisor[Prof.~Dr.]{Machado}{Rodrigo}
+
+% Slide de título com logo
+\begin{frame}[plain]
+    \begin{figure}
+        \includegraphics[height=0.12\linewidth]{inf-logo-1.0.pdf}
+        \hspace{2cm}
+        \includegraphics[height=0.12\linewidth]{Logo_UFRGS_formato_SVG-01.svg.png}
+    \end{figure}
+    \pdfbookmark[2]{\inserttitle}{titre}
+    \titlepage
+\end{frame}
+
+% Sumário
+\begin{frame}
+    \frametitle{The Structure of this Presentation}
+    \tableofcontents
+\end{frame}
+
+% Inclusão das seções
+\include{sections/introducao}
+\include{sections/falhas-de-memoria}
+\include{sections/pcl-back}
+\include{sections/caso-de-uso}
+\include{sections/pcl-front}
+\include{sections/conclusao}
+
+% Slide final
+\begin{frame}
+    \begin{center}
+        {\Huge Agradeço a atenção!}\\
+        \vspace{1cm}
+        Pedro Henrique Boniatti Colle \\
+        \href{mailto:pedro.h.b.colle@gmail.com}{pedro.h.b.colle@gmail.com}
+    \end{center}
+\end{frame}
+
+% Apêndice
+\include{sections/apendice}
+
+\end{document}

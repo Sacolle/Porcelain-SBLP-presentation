@@ -1,0 +1,16 @@
+\section{Memory Faults}
+
+\begin{frame}{Definition}
+	\begin{itemize}
+		\item<+-> \textbf{Memory faults} are accesses to a program's memory that generate \textit{undefined behavior} (UB);
+		\item<+-> They can be divided in 5 classes of memory safety bugs;
+		\begin{itemize}
+			\item<+-> \textbf{Temporal} safety. %Ex: Use After Free, Double Free...;
+			\item<+-> \textbf{Spacial} safety. %Ex: Buffer Overflow, Buffer Underflow;
+			\item<+-> \textbf{Type} safety. %Ex: Incorrect pointer cast;
+			\item<+-> \textbf{Initialization} safety. %Ex: Access of uninitialized address;
+			\item<+-> \textbf{Data-Race} safety. % Ex: Race Conditions;
+			\item<+-> {\color{red} \texttt{Bonus}}: \textbf{Null Pointer} safety;
+		\end{itemize}
+	\end{itemize}
+\end{frame}

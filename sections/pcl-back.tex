@@ -1,0 +1,240 @@
+\section{PCL-back}
+
+\subsection{Semantics}
+
+\begin{frame}{$PCL_{back}$}
+	{
+		\color{black}
+		\setlength{\abovedisplayskip}{6pt}
+		\setlength{\belowdisplayskip}{\abovedisplayskip}
+		\setlength{\abovedisplayshortskip}{0pt}
+		\setlength{\belowdisplayshortskip}{3pt}
+		\begin{align*}
+			Locals \ni l ::&= l^m \OR l^p &&\\ 
+			Value \ni v ::&= n \OR l && \\
+			BinOp \ni op ::&= + | - | * | < | > | = | \land | \lor \\
+			Expression \ni e ::&= x \OR v \\
+			&\NLOR e\; op\; e \OR !e  \\
+			&\NLOR \text{*}e \OR \&x \\
+			&\NLOR e;e \; \OR \{\,e\,\} \OR \KW{pop}\;e\; \\ 
+			&\NLOR \KW{malloc}(e) \OR \KW{free}(e, e) \; \\ 
+			&\NLOR \KW{let}\; x[n] \OR e := e \; \\
+			&\NLOR \KW{if}(e) \; e \; \KW{else} \; e \; \OR \KW{while}(e) \; e \\
+			&\NLOR f(\bar e) \OR \KW{Fpop}\;e\\ 
+			&\NLOR \alert<2>{\KW{panic}\;pcode} \\ 
+			Function \ni F ::&= \KW{let} \; f(\overline{x})\; e \; F \; | \; \KW{let}\;() \; e \\
+			Globals \ni G ::&= \KW{global}\; x[n] \;G \;|\; F
+		\end{align*}
+	}%
+\end{frame}
+
+\definecolor{softred}{RGB}{244, 204, 204}
+\definecolor{softblue}{RGB}{208, 224, 227}
+\definecolor{softgreen}{RGB}{217, 234, 211}
+\definecolor{softyellow}{RGB}{255, 242, 204}
+
+\newcommand{\hlAt}[4]{\only<-#1>{#3}\only<#2->{\colorbox{#4}{#3}}}
+
+\begin{frame}{Panic Codes}
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			$pcode$ is the term that defines which memory safety violation occured.
+			\begin{itemize}
+				\item<2-> \colorbox{softred}{Special Safety Fault}
+				\item<3-> \colorbox{softblue}{Temporal Safety Fault}
+				\item<4-> \colorbox{softgreen}{Initialization Safety Fault}
+				\item<5-> \colorbox{softyellow}{Additional Safety Faults}
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			{\color{black}
+			\setlength{\abovedisplayskip}{6pt}
+			\setlength{\belowdisplayskip}{\abovedisplayskip}
+			\setlength{\abovedisplayshortskip}{0pt}
+			\setlength{\belowdisplayshortskip}{3pt}
+			\begin{align*}
+				Panic&Codes \ni pcode ::= \\
+				&\hlAt{1}{2}{\KW{OutOfBoundsRead}}{softred}\\
+				&\NLOR \hlAt{1}{2}{\KW{OutOfBoundsWrite}}{softred}\\
+				&\NLOR \hlAt{2}{3}{\KW{UseAfterFree}}{softblue}\\
+				&\NLOR \hlAt{2}{3}{\KW{PartialFree}}{softblue}\\
+				&\NLOR \hlAt{2}{3}{\KW{DoubleFree} }{softblue}\\
+				&\NLOR \hlAt{2}{3}{\KW{FreeMemoryNotOnHeap}}{softblue}\\
+				&\NLOR \hlAt{3}{4}{\KW{UninitializedAcess}}{softgreen}\\
+				&\NLOR \hlAt{4}{5}{\KW{NullPtrDereference}}{softyellow}\\
+				&\NLOR \hlAt{4}{5}{\KW{UserError}}{softyellow}
+			\end{align*}
+			}%
+		\end{column}
+	\end{columns}
+\end{frame}
+
+
+\subsection{Memory Model}
+
+\begin{frame}{Memory Model}
+	$PCL_{back}$'s memory is subdivided into two disjointed structures: 
+	\only<2->{the \textbf{stack}} \only<3->{and the \textbf{heap}.}
+	\begin{equation*}
+		\scalebox{1.5}{
+			$\only<4->{l^p}
+			\only<5->{\{i, k, o, s\}} 
+			\quad \quad 
+			\only<4->{l^m}
+			\only<5->{\{i, k, o, s\}}$
+		}
+	\end{equation*}
+	\only<5->{These locations also contain metadata used for fault detection.}
+	\begin{columns}
+		\begin{column}{0.6\textwidth}
+			\begin{itemize}
+				\item<6-> \textit{i} - Index position.
+				\item<7-> \textit{k} - Access key.
+				\item<8-> \textit{o} - Offset from index.
+				\item<9-> \textit{s} - Size of allocated region.
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.4\textwidth}
+			\only<10->{These terms combined are a \textbf{bounds check} and a \textbf{key-lock check}.}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\subsection{Error Detection}
+
+\begin{frame}{Error Detection}
+	Example: Dereferencing an element in the \textbf{stack}.
+	\begin{equation*}
+		\frac{
+			\only<1>{0 \leq o < s \quad p(i + o) = (v_p, k_p) \quad k = k_p \quad v_p \neq \bot}
+			\only<2>{\tikz[remember picture]{
+				\node[draw, dashed, red] {{\color{black}
+					$0 \leq o < s \quad p(i + o) = (v_p, k_p) \quad k = k_p \quad v_p \neq \bot$
+				}}
+			}}
+			\only<3>{
+				\tikz[remember picture]{
+					\node[draw, red] {{\color{black}
+						$0 \leq o < s$
+					}}
+				}
+				\quad p(i + o) = (v_p, k_p) \quad k = k_p \quad v_p \neq \bot
+			}
+			\only<4>{
+				\tikz[remember picture]{
+					\node[draw, dashed, red] {{\color{black}
+						$0 \leq o < s$
+					}}
+				}
+				\quad
+				\tikz[remember picture]{
+					\node[draw, red] {{\color{black}
+						$p(i + o) = (v_p, k_p) \quad k = k_p$
+					}}
+				}
+				\quad v_p \neq \bot
+			}
+			\only<5>{
+				\tikz[remember picture]{
+					\node[draw, dashed, red] {{\color{black}
+						$0 \leq o < s \quad p(i + o) = (v_p, k_p) \quad k = k_p$
+					}}
+				}
+				\quad 
+				\tikz[remember picture]{
+					\node[draw, red] {{\color{black}
+						$v_p \neq \bot$
+					}}
+				}
+			}
+		}
+		{
+			\F \vdash \St{\text{*}l^p\{i, k, o, s\}, a, p, m} \to \St{v_p, a, p, m}
+		}({\tiny\text{DEREF-PILHA}})
+	\end{equation*}
+
+	\only<3>{
+		Detection of \textbf{Out of Bounds Read}.
+		\infrule[Deref-pilha-obr]
+			{0 > o \ge s}
+			{\F \vdash \St{\text{*}l^p\{i, k, o, s\}, a, p, m} \to \\ \St{\KW{panic}\;\KW{OutOfBoundsRead}, a, p, m}}
+	}
+	
+	\only<4>{
+		Detection of \textbf{Use After Free}.
+		\infrule[Deref-pilha-uaf]
+			{0 \leq o < s\quad p(i + o) = (v_p, k_p) \quad k \neq k_p}
+			{\F \vdash \St{\text{*}l^p\{i, k, o, s\}, a, p, m} \to\\ \St{\KW{panic}\;\KW{UseAfterFree}, a, p, m}} 
+	}
+
+	\only<5>{
+		Detection of \textbf{Uninitialized Acess}.
+		\infrule[Deref-pilha-ua]
+			{0 \leq o < s\quad p(i + o) = (v_p, k_p) \quad k = k_p \quad v_p = \bot}
+			{\F \vdash \St{\text{*}l^p\{i, k, o, s\}, a, p, m} \to\\ \St{\KW{panic}\;\KW{UninitializedAcess}, a, p, m}}
+	}
+
+\end{frame}
+
+\begin{frame}{Invariants}
+	\begin{itemize}
+		\item Memory safety violations only occur in operations that access the memory. E.g. \lstinline[language=PCLback]|*e, e := e, free| ...
+		\item \only<2>{They are detected using the metadata}
+		\only<3>{They are \textbf{defined by} the metadata}
+	\end{itemize}
+
+	\resizebox{12.3cm}{!}{
+	\begin{tabular}{lll}
+		\toprule 
+		Kind & Fault & Invariant \\
+		\midrule
+		Spacial	& \emph{Out-of-Bounds-Read} & $0 > o \ge s$ \\
+					& \emph{Out-of-Bounds-Write} & $0 > o \ge s$ \\
+		Temporal 	& \emph{Use-After-Free} & $0 \le o < s \quad k \neq k'$\\
+					& \emph{Free-Memory-Not-on-Heap} & $l = l^p \lor i = 0$ \\
+					& \emph{Partil-Free} & $o \neq 0 \lor s \neq n$ \\
+					& \emph{Double-Free} & $o = 0 \quad s = n \quad k \neq k'$ \\
+		Initialization 	& \emph{Uninitialized-Access} & $0 \le o < s \quad k = k' \quad v = \bot$  \\
+		Extra 	    & \emph{Nullptr-Deref} & $i = 0 \quad k = 0 \quad o = 0 \quad s = 0$  \\
+		\bottomrule
+	\end{tabular}
+	}
+\end{frame}
+
+
+\begin{frame}[fragile]{Example}
+	Below is a definition of an entry function for a mergesort implementation.
+	\begin{lstlisting}[language=PCLback]
+let mergesort(list, buff, size) {
+	if(buff = NULL){
+		buff := malloc(size)
+	}else { 0 };
+
+	mergesortimpl(list, buff, 0, size - 1);
+
+	free(buff, size)
+} \end{lstlisting}
+	If there is no buffer provided, the program allocates one and frees \textbf{it}.
+
+	\only<2>{By \textbf{it}, we mean {\color{red}\textbf{any}} buffer provided to the function.}
+
+\end{frame}
+
+\begin{frame}[fragile]{Example}
+	If a buffer is provided it can lead to: 
+
+		Use After Free if attempted to sort multiple lists.
+		\begin{lstlisting}[language=PCLback]
+let buff[1];
+buff := malloc(5);
+mergesort(list1, buff, 5);
+mergesort(list2, buff, 5); \end{lstlisting}
+
+		Double Free if freeing the buffer after call.
+		\begin{lstlisting}[language=PCLback]
+let buff[1];
+buff := malloc(5);
+mergesort(list1, NULL, 5); 
+free(buff, 5); \end{lstlisting}
+
+\end{frame}

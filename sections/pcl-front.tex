@@ -1,0 +1,198 @@
+\section{PCL-front}
+
+\begin{frame}{$PCL_{front}$}
+	\begin{itemize}
+		\item<+-> The language is defined by \emph{type system} and \emph{compilation} to $PCL_{back}$;
+		\item<+-> Goal: Any execution of a $PCL_{back}$ program, generated from a well typed $PCL_{front}$ program, should never reach a derivation of $\KW{panic}\;\KW{UseAfterFree}$. 
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Design Choices}
+	\begin{itemize}
+		\item<+-> $PCL_{front}$ was built to resemble $PCL_{back}$, to ease compilation;
+		\item<+-> The implemented \emph{Borrow Checker} differs from Rust's;
+		\begin{itemize}
+			\item<+-> All references are mutable;
+			\item<+-> Uses \emph{linear} types instead of Rust's automatic drop at the end of scope;
+		\end{itemize}
+	\end{itemize}
+\end{frame}
+
+\subsection{Syntax}
+
+\begin{frame}{Syntax}
+	{\color{black}
+	\setlength{\abovedisplayskip}{4pt}
+	\setlength{\belowdisplayskip}{\abovedisplayskip}
+	\setlength{\abovedisplayshortskip}{0pt}
+	\setlength{\belowdisplayshortskip}{3pt} 
+	\begin{align*}
+		Types \ni \tau ::&= \KW{int} \OR \text{*}\tau \OR @\tau'a \OR (\bar\tau) \to \tau \\
+		Locals \ni l ::&= l^m \OR l^p &&\\ 
+		Value \ni v ::&= n \OR l && \\
+		BinOp \ni op ::&= + | - | * | < | > | = | \land | \lor \\
+		Expression \ni e ::&= x \OR v \OR e;e \OR \{e\} \\
+		&\NLOR e\; op\; e \OR !e \OR x +\!\!= e \OR x -\!\!= e_2\\
+		&\NLOR \KW{let}\;x:\text{*}\!\tau = \KW{new}(e) \OR \KW{delete}(x, e) \; \\ 
+		&\NLOR \KW{var}\; x: \tau := e \OR e_1 := e_2 \\
+		&\NLOR \text{*}e \OR \&x \OR \KW{alias} \; x \OR \KW{alias}\text{*} \; x\\
+		&\NLOR x_1 :=: x_2 \OR x_1 :=:\!\text{*}\;x_2\\
+		&\NLOR \KW{if}(e) \; e \; \KW{else} \; e \OR \KW{let}\;x:\tau = f(\bar e)\\
+		&\NLOR \KW{stop} \OR \KW{nullprt}\typearg{\tau} \OR \KW{nullalias}\typearg{\tau}\\ 
+		Function \ni F ::&= \KW{fn} \; f(\overline{x : \tau}) \to \tau \; e \; F \; | \; \KW{fn}\;() \; e \\
+	\end{align*}
+	}%
+\end{frame}
+
+\begin{frame}{Syntax}
+	{\color{black}
+	\setlength{\abovedisplayskip}{4pt}
+	\setlength{\belowdisplayskip}{\abovedisplayskip}
+	\setlength{\abovedisplayshortskip}{0pt}
+	\setlength{\belowdisplayshortskip}{3pt} 
+	\begin{align*}
+		Types \ni \tau ::&= \alert<1>{\KW{int}} \OR \alert<2-3>{\text{*}\tau} \OR \alert<4-5>{@\tau'a} \OR \alert<6>{(\bar\tau) \to \tau} \\
+	\end{align*}
+	}%
+
+	\begin{itemize}
+		\item<1-> $\texttt{int}$ - Integer. It's a non-linear type.
+		\item<2-> $\text{*}\tau$ - Pointer to some memory on the heap. It's a linear type, akin to its owner.
+			\begin{itemize}
+				\item<3-> Created by $\KW{new}$ and can only be deleted by $\KW{delete}$.
+			\end{itemize}
+		\item<4-> $@\tau'a$ - Alias to a memory address (stack or heap). It's a non-linear type.
+		\begin{itemize}
+			\item<5-> $\texttt{a}$ - Region marker. The borrow checker algorithm is base on the Polonius Proposal.
+		\end{itemize}
+		\item<6-> $(\bar \tau) \to \tau$ - Function type. 
+	\end{itemize}
+
+\end{frame}
+
+\subsection{Examples}
+
+\begin{frame}[fragile]{Example}
+	Let's take the $PCL_{back}$ example of a Use After Free Error.
+		\begin{lstlisting}[language=PCLback]
+let mergesort(list, buff, size) {
+	if(buff = NULL){
+		buff := malloc(size)
+	}else { 0 };
+	mergesortimpl(list, buff, 0, size - 1);
+	free(buff, size)
+} 
+let ()
+	/* declaration of list1 and list2*/
+	let buff[1];
+	buff := malloc(5);
+	mergesort(list1, buff, 5);
+	mergesort(list2, buff, 5); \end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]{Example}
+	In the $PCL_{front}$ rewrite, the conditional allocation can be kept.
+		\begin{lstlisting}[language=PCLfront]
+fn mergesort(list : @int'1 , buff : *int,  size : int) -> int {
+	if(alias buff = nullalias<int>){
+		let new_buff : *int = new(size);
+		buff :=: new_buff;
+		delete(new_buff, 0)
+	}else 0;
+	let m : int = mergesortimpl(list, alias buff, 0, size - 1);
+	delete(buff, size)
+}
+fn () 
+	/* declaration of list1 and list2*/
+	let buff : *int = new(5);
+	let m1 : int = mergesort(list1, buff, 5);
+	// Type Error: use of moved buff
+	let m2 : int = mergesort(list2, buff, 5) \end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]{Example}
+	Or it could reuse the buffer, then it would not be able to delete the input buffer.
+		\begin{lstlisting}[language=PCLfront]
+fn mergesort(list: @int'1, buff: @int'2, size: int) -> int {
+	if(buff = nullalias<int>){
+		let new_buff : *int = new(size);
+		let m : int = 
+			mergesortimpl(list, alias new_buff, 0, size - 1);
+		delete(new_buff, 0)
+	}else{
+		let m : int = mergesortimpl(list, buff, 0, size - 1)
+	}
+}
+fn () 
+	/* declaration of list1 and list2*/
+	let buff : *int = new(5);
+	let m1 : int = mergesort(list1, alias buff, 5);
+	let m2 : int = mergesort(list2, alias buff, 5) \end{lstlisting}
+
+\end{frame}
+
+
+\subsection{Compilation}
+
+\newcommand{\compf}[1]{\overset{\texttt{fn}}{\underset{\texttt{comp.}}{[\,#1\,]}}}
+\newcommand{\compe}[1]{\overset{\texttt{exp}}{\underset{\texttt{comp.}}{[\,#1\,]}}}
+\newcommand{\TMP}{{\color{red}tmp}}
+\newcommand{\DEF}{{\color{red}\FN{def}({\color{black}\tau})}}
+
+\begin{frame}{Compilation}
+	Due to $PCL_{front}$ being so similar to $PCL_{back}$, most of the compilation is \textbf{breaking composite operations} and \textbf{type erasure}.
+
+	{\color{black}
+	\tiny
+
+	\setlength{\abovedisplayskip}{4pt}
+	\setlength{\belowdisplayskip}{\abovedisplayskip}
+	\setlength{\abovedisplayshortskip}{0pt}
+	\setlength{\belowdisplayshortskip}{3pt} 
+
+	\only<1>{
+		\begin{columns}
+			\begin{column}{0.5\textwidth}
+				\begin{align}
+					&\compe{\text{*}e} \Rightarrow \text{*}\compe{e} \\
+					&\compe{\KW{alias}\;x} \Rightarrow x \\
+					&\compe{\KW{alias}\!\text{*}\;x} \Rightarrow \text{*}x \\
+					&\compe{e_1;e_2} \Rightarrow \compe{e_1};\compe{e_2} \\
+					&\compe{e_1 := e_2} \Rightarrow \compe{e_1} := \compe{e_2} \\
+					&\compe{\{e\}} \Rightarrow \{\compe{e}\} 
+				\end{align}
+			\end{column}
+			\begin{column}{0.5\textwidth}
+				\begin{align}
+					&\compe{e_1 \; op \; e_2} \Rightarrow \compe{e_1} \; op \; \compe{e_2}\\
+					&\compe{x +\!\!= e} \Rightarrow x := x + \!\!\compe{e}; 1 \\
+					&\compe{x -\!\!= e} \Rightarrow x := x - \!\!\compe{e}; 1 \\
+					&\compe{!e} \Rightarrow\;!\compe{e} \\
+					&\compe{x} \Rightarrow x \\
+					&\compe{\&x} \Rightarrow \&x 
+				\end{align}
+			\end{column}
+		\end{columns}
+	}
+	\begin{align}
+		\only<2>{
+			&\compe{\KW{let}\; x: \text{*}\tau = \KW{new}(e)} \Rightarrow \KW{let}\;\TMP[1]; \TMP := \compe{e} + 1;\KW{let}\;x[1]; x := \KW{malloc}(\TMP);\nonumber\\
+			&\quad\quad \KW{while}(\TMP := \TMP - 1; \TMP > 0)\; \text{*}(x + \TMP - 1) := \DEF; 1 \label{fig:def:compilation:new} \\
+			&\compe{\KW{delete}(x, e)} \Rightarrow \KW{if}\;(x = \KW{NULL})\; 1\;\KW{else}\; (\KW{free}(x,\compe{e}); 1) \\
+			&\compe{\KW{var}\; x: \tau = e} \Rightarrow \KW{let}\;x[1]; x := \compe{e}; 1 \\
+			&\compe{x_1 :=: x_2} \Rightarrow \KW{let}\;\TMP[1]; \TMP := x_1; x_1 := x_2; x_2 := \TMP; 1 \label{fig:def:compilation:swap}\\
+			&\compe{x_1 :=:\!\!\text{*}\,x_2} \Rightarrow \KW{let}\;\TMP[1]; \TMP := x_1; x_1 := \text{*}x_2; \text{*}x_2 := \TMP; 1 \label{fig:def:compilation:swapderef}\\
+			&\compe{\KW{if}(e_1)\;e_2\;\KW{else}\;e_3} \Rightarrow if(\compe{e_1})\;\compe{e_2}\;\KW{else}\;\compe{e_3}\\
+			&\compe{\KW{let}\; x: \tau = f(\bar e)} \Rightarrow \KW{let}\;x[1]; x := f(\compe{\bar e}); 1 
+		}
+		\only<3>{
+			&\compe{\KW{stop}} \Rightarrow \KW{PANIC}\\
+			&\compe{\KW{nullptr}\typearg{\tau}} \Rightarrow \KW{NULL} \\
+			&\compe{\KW{nullalias}\typearg{\tau}} \Rightarrow \KW{NULL}
+		} 
+	\end{align}
+	}%
+	
+\end{frame}

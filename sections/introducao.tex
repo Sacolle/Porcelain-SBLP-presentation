@@ -1,0 +1,99 @@
+\section{Introduction}
+
+\subsection{Motivation}
+
+
+\begin{frame}{Introduction}
+	\begin{center}
+		\includegraphics<+>[width=0.45\textwidth]{c.jpg}
+	\end{center}
+	\begin{itemize}
+		\item<+-> C is the foundation of systems programming;
+		\item<+-> It is the base of Linux and (almost) all software;
+		\item<+-> \textbf{Problem}: It has extremely unsafe memory management;
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Memory Management}
+	\begin{itemize}
+		\item<+-> I'm not the first person to notice this;
+		\item<+-> Many languages that came after C had their own memory solutions;
+			\begin{itemize}
+				\item<+-> Garbage Collection;
+				\item<+-> All of Cyclone and associates;
+				\item<+-> Rust's Borrow Checker;
+			\end{itemize}
+		\item<+-> It's very important to prove that those strategies work;
+		\item<+-> It'd be better to prove a strategy works \textbf{before} adding it to a language;
+	\end{itemize}
+\end{frame}
+
+\subsection{Objectives}
+
+\begin{frame}{Porcelain}
+	\begin{itemize}
+		\item<+-> This work proposes \textbf{Porcelain};
+		\item<+-> It is a framework for proving memory safety solutions;
+	\end{itemize}
+\end{frame}
+
+\tikzset{hide on/.code={\only<#1>{\color{fg!20}}}}
+
+\begin{frame}{Overview}
+	\begin{tikzpicture}[
+		squarednode/.style={rectangle, draw=red!60, fill=red!5, very thick, minimum size=5mm},
+	]
+	\only<3>{}
+		%Nodes
+		\node (front) {$PCL_{front}$};
+		\node (sintaxf)[
+			below=0.1em of front,
+			align=left,
+			anchor=west,
+			xshift=-0.8cm
+			]{- Syntax};
+		\node (types) [
+			below=1.3em of front,
+			align=left,
+			anchor=west,
+			xshift=-0.8cm
+		] {- Type System};
+
+		\node (back) [below=2.5cm of front]{$PCL_{back}$};
+		\node (sintaxb)[
+			below=0.2em of back,
+			align=left,
+			anchor=west,
+			xshift=-0.8cm
+			]{- Syntax };
+		\node (semantics) [
+			below=1.3em of back,
+			align=left,
+			anchor=west,
+			xshift=-0.8cm
+		] {- Operacional Semantics};
+
+		\node (boxfront) [draw, dashed, fit=(front) (sintaxf) (types), inner sep=0.1cm] {};
+
+		\node (boxback) [draw, dashed, fit=(back) (sintaxb) (semantics), inner sep=0.1cm] {};
+		
+		%Lines
+		\draw[->, thick, shorten >= 8pt] ($(front) + (0, -42pt)$) -- (back) node[midway, right=2pt] {compilação};
+
+		\draw[hide on=-1, decorate, decoration={brace, amplitude=10pt}, thick]
+			($(boxfront.north east) + (2mm, 0)$) -- ($(boxfront.south east) + (2mm, 0)$) node[midway,right=10pt, align=left] 
+			{
+				It is projected not to reach \\ 
+				a derivation of $\KW{panic}$ $\KW{UseAfterFree}$ \\ 
+				in a well typed program.
+			};
+
+		\draw[hide on = -2, decorate, decoration={brace, amplitude=10pt}, thick]
+			($(boxback.north east) + (2mm, 0)$) -- ($(boxback.south east) + (2mm, 0)$) node[midway,right=10pt, align=left] 
+			{
+				It is instrumented to identify \\ 
+				and classify memory faults \\ 
+				in arbitrary programs.
+			};
+	\end{tikzpicture}
+\end{frame}
